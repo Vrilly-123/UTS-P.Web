@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Member - CutieSteps</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5e6 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.1);
+            text-decoration: underline;
+        }
+
+        .register-container {
+            max-width: 600px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .register-header h1 {
+            color: #ff1493;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .benefits {
+            background: linear-gradient(135deg, #fff0f5 0%, #fffaed 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .benefits h3 {
+            color: #ff1493;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .benefits ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .benefits li {
+            margin-bottom: 0.7rem;
+            color: #555;
+        }
+
+        .benefits li::before {
+            content: "✨ ";
+            color: #ff6b9d;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ff1493;
+            font-weight: 600;
+        }
+
+        .required {
+            color: #ff1493;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #ffd4e5;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255,107,157,0.1);
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .radio-item,
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #ff1493;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,20,147,0.4);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+
+        .login-link a {
+            color: #ff1493;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .emoji-decoration {
+            font-size: 3rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">👟 CutieSteps</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="katalog.html">Katalog</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="register.html">Daftar</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h1>Daftar Member 🎉</h1>
+                <p>Bergabunglah dengan keluarga CutieSteps dan nikmati berbagai keuntungan!</p>
+            </div>
+
+            <div class="benefits">
+                <h3>Keuntungan Menjadi Member:</h3>
+                <ul>
+                    <li>Diskon 10% untuk setiap pembelian</li>
+                    <li>Gratis ongkir untuk pembelian pertama</li>
+                    <li>Update produk terbaru via email</li>
+                    <li>Akses early bird untuk produk limited edition</li>
+                    <li>Poin reward setiap pembelian</li>
+                </ul>
+            </div>
+
+            <div class="emoji-decoration">👟✨🩴</div>
+
+            <form id="registerForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="fullname">Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="fullname" name="fullname" required placeholder="Masukkan nama lengkap Anda">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" required placeholder="08xxxxxxxxxx">
+                </div>
+
+                <div class="form-group">
+                    <label for="birthdate">Tanggal Lahir <span class="required">*</span></label>
+                    <input type="date" id="birthdate" name="birthdate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Jenis Kelamin <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="male" name="gender" value="laki-laki" required>
+                            <label for="male" style="font-weight: normal; color: #333; margin: 0;">Laki-laki</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="female" name="gender" value="perempuan" required>
+                            <label for="female" style="font-weight: normal; color: #333; margin: 0;">Perempuan</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Alamat Lengkap <span class="required">*</span></label>
+                    <textarea id="address" name="address" rows="3" required placeholder="Jalan, Nomor Rumah, RT/RW, Kelurahan"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">Kota <span class="required">*</span></label>
+                    <input type="text" id="city" name="city" required placeholder="Nama kota">
+                </div>
+
+                <div class="form-group">
+                    <label for="province">Provinsi <span class="required">*</span></label>
+                    <select id="province" name="province" required>
+                        <option value="">Pilih Provinsi</option>
+                        <option value="Jawa Timur">Jawa Timur</option>
+                        <option value="Jawa Tengah">Jawa Tengah</option>
+                        <option value="Jawa Barat">Jawa Barat</option>
+                        <option value="DKI Jakarta">DKI Jakarta</option>
+                        <option value="Banten">Banten</option>
+                        <option value="Bali">Bali</option>
+                        <option value="Sumatera Utara">Sumatera Utara</option>
+                        <option value="Sumatera Barat">Sumatera Barat</option>
+                        <option value="Sumatera Selatan">Sumatera Selatan</option>
+                        <option value="Kalimantan Timur">Kalimantan Timur</option>
+                        <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                        <option value="Papua">Papua</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="postalcode">Kode Pos <span class="required">*</span></label>
+                    <input type="text" id="postalcode" name="postalcode" required placeholder="12345" maxlength="5">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password <span class="required">*</span></label>
+                    <input type="password" id="password" name="password" required placeholder="Minimal 8 karakter" minlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm_password">Konfirmasi Password <span class="required">*</span></label>
+                    <input type="password" id="confirm_password" name="confirm_password" required placeholder="Masukkan password lagi" minlength="8">
+                </div>
+
+                <div class="form-group">
+                    <label>Produk Favorit</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sandal" name="favorite" value="sandal">
+                            <label for="sandal" style="font-weight: normal; color: #333; margin: 0;">Sandal Lucu</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sepatu" name="favorite" value="sepatu">
+                            <label for="sepatu" style="font-weight: normal; color: #333; margin: 0;">Sepatu Lucu</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="edisi_spesial" name="favorite" value="edisi_spesial">
+                            <label for="edisi_spesial" style="font-weight: normal; color: #333; margin: 0;">Edisi Spesial</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="newsletter" name="newsletter" value="yes" checked>
+                        <label for="newsletter" style="font-weight: normal; color: #333; margin: 0;">Saya ingin menerima newsletter dan promo menarik</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms" style="font-weight: normal; color: #333; margin: 0;">
+                            Saya setuju dengan syarat dan ketentuan <span class="required">*</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Daftar Sekarang! 🎉</button>
+            </form>
+
+            <div class="login-link">
+                Sudah punya akun? <a href="#">Login di sini</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>CutieSteps - Langkah Lucu Setiap Hari! 👣</h3>
+            <p>&copy; 2024 CutieSteps. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            
+            if (password !== confirmPassword) {
+                alert('❌ Password dan konfirmasi password tidak sama!');
+                return false;
+            }
+            
+            const phone = document.getElementById('phone').value;
+            if (!phone.startsWith('08')) {
+                alert('❌ Nomor telepon harus diawali dengan 08');
+                return false;
+            }
+            
+            const postalCode = document.getElementById('postalcode').value;
+            if (postalCode.length !== 5 || isNaN(postalCode)) {
+                alert('❌ Kode pos harus terdiri dari 5 digit angka');
+                return false;
+            }
+            
+            alert('🎉 Selamat! Pendaftaran berhasil! Selamat datang di keluarga CutieSteps! ✨\n\nSilakan check email Anda untuk aktivasi akun.');
+            
+            event.target.reset();
+            return false;
+        }
+    </script>
+</body>
+</html>

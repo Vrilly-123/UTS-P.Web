@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Kami - CutieSteps</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5e6 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.1);
+            text-decoration: underline;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-info h2 {
+            color: #ff1493;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, #fff0f5 0%, #fffaed 100%);
+            border-radius: 15px;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-right: 1rem;
+        }
+
+        .info-content h3 {
+            color: #ff1493;
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        .info-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .social-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffd4a3 100%);
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .social-section h3 {
+            color: #ff1493;
+            margin-bottom: 1rem;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-icons a {
+            font-size: 2.5rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .contact-form {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-form h2 {
+            color: #ff1493;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ff1493;
+            font-weight: 600;
+        }
+
+        .required {
+            color: #ff1493;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #ffd4e5;
+            border-radius: 15px;
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255,107,157,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,20,147,0.4);
+        }
+
+        .map-section {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        .map-container h2 {
+            color: #ff1493;
+            margin-bottom: 1.5rem;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #fff0f5 0%, #fffaed 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ff6b9d;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .hours-table {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .hours-table tr {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255,107,157,0.2);
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .day {
+            font-weight: 600;
+            color: #ff1493;
+        }
+
+        .time {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">👟 CutieSteps</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="katalog.html">Katalog</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="register.html">Daftar</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <h2>📞 Hubungi Kami</h2>
+            
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                    <h3>Alamat Toko</h3>
+                    <p>Jl. Raya Kebayoran No. 123<br>
+                    Surabaya, Jawa Timur 60123<br>
+                    Indonesia</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📧</div>
+                <div class="info-content">
+                    <h3>Email</h3>
+                    <p>info@cutiesteps.com<br>
+                    support@cutiesteps.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">📱</div>
+                <div class="info-content">
+                    <h3>Telepon & WhatsApp</h3>
+                    <p>+62 812-3456-7890<br>
+                    +62 821-9876-5432</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">🕐</div>
+                <div class="info-content">
+                    <h3>Jam Operasional</h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td class="day">Senin - Jumat</td>
+                            <td class="time">09:00 - 21:00</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Sabtu</td>
+                            <td class="time">09:00 - 22:00</td>
+                        </tr>
+                        <tr>
+                            <td class="day">Minggu</td>
+                            <td class="time">10:00 - 20:00</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="social-section">
+                <h3>Ikuti Kami di Media Sosial! 🌟</h3>
+                <div class="social-icons">
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="TikTok">🎵</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h2>✉️ Kirim Pesan</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 2rem;">
+                Ada pertanyaan atau saran? Kami siap membantu! 😊
+            </p>
+
+            <form id="contactForm" onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" required placeholder="Masukkan nama Anda">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" required placeholder="contoh@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon</label>
+                    <input type="tel" id="phone" name="phone" placeholder="08xxxxxxxxxx (opsional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Topik Pesan <span class="required">*</span></label>
+                    <select id="subject" name="subject" required>
+                        <option value="">Pilih topik pesan</option>
+                        <option value="pertanyaan_produk">Pertanyaan tentang Produk</option>
+                        <option value="pesanan">Pertanyaan tentang Pesanan</option>
+                        <option value="pengiriman">Masalah Pengiriman</option>
+                        <option value="pembayaran">Masalah Pembayaran</option>
+                        <option value="komplain">Komplain Produk</option>
+                        <option value="saran">Saran & Kritik</option>
+                        <option value="kerjasama">Kerjasama Bisnis</option>
+                        <option value="lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Pesan Anda <span class="required">*</span></label>
+                    <textarea id="message" name="message" required placeholder="Tulis pesan Anda di sini..." rows="6"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Rating Kepuasan Layanan Kami</label>
+                    <div style="display: flex; gap: 0.5rem; justify-content: center; font-size: 2rem; cursor: pointer;">
+                        <span onclick="setRating(1)" id="star1">⭐</span>
+                        <span onclick="setRating(2)" id="star2">⭐</span>
+                        <span onclick="setRating(3)" id="star3">⭐</span>
+                        <span onclick="setRating(4)" id="star4">⭐</span>
+                        <span onclick="setRating(5)" id="star5">⭐</span>
+                    </div>
+                    <input type="hidden" id="rating" name="rating" value="0">
+                </div>
+
+                <button type="submit" class="submit-btn">Kirim Pesan 📨</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="map-section">
+        <div class="map-container">
+            <h2>🗺️ Lokasi Kami</h2>
+            <p style="color: #666; margin-bottom: 1.5rem;">
+                Kunjungi toko offline kami untuk melihat koleksi lengkap!
+            </p>
+            <div class="map-placeholder">
+                📍 Map Goes Here
+            </div>
+            <p style="margin-top: 1rem; color: #666;">
+                <strong>CutieSteps Store</strong><br>
+                Jl. Raya Kebayoran No. 123, Surabaya, Jawa Timur 60123
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>CutieSteps - Langkah Lucu Setiap Hari! 👣</h3>
+            <p>&copy; 2024 CutieSteps. Semua hak dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        let selectedRating = 0;
+
+        function setRating(rating) {
+            selectedRating = rating;
+            document.getElementById('rating').value = rating;
+            
+            for (let i = 1; i <= 5; i++) {
+                const star = document.getElementById('star' + i);
+                if (i <= rating) {
+                    star.style.filter = 'grayscale(0%)';
+                    star.style.transform = 'scale(1.2)';
+                } else {
+                    star.style.filter = 'grayscale(100%)';
+                    star.style.transform = 'scale(1)';
+                }
+            }
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const subject = document.getElementById('subject').options[document.getElementById('subject').selectedIndex].text;
+            
+            let message = `✨ Terima kasih, ${name}! ✨\n\n`;
+            message += `Pesan Anda tentang "${subject}" telah kami terima.\n\n`;
+            message += `Tim CutieSteps akan segera menghubungi Anda dalam 1x24 jam.\n\n`;
+            
+            if (selectedRating > 0) {
+                message += `Rating Anda: ${'⭐'.repeat(selectedRating)}\n\n`;
+            }
+            
+            message += `Terima kasih telah menghubungi CutieSteps! 💖`;
+            
+            alert(message);
+            
+            event.target.reset();
+            selectedRating = 0;
+            for (let i = 1; i <= 5; i++) {
+                const star = document.getElementById('star' + i);
+                star.style.filter = 'grayscale(0%)';
+                star.style.transform = 'scale(1)';
+            }
+            
+            return false;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami - CutieSteps</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5e6 100%);
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.1);
+            text-decoration: underline;
+        }
+
+        .hero-about {
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffd4a3 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-about h1 {
+            font-size: 3rem;
+            color: #ff1493;
+            margin-bottom: 1rem;
+        }
+
+        .hero-about p {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .about-section {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .about-section h2 {
+            color: #ff1493;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .about-section p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .story-timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-year {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 2rem;
+            box-shadow: 0 4px 15px rgba(255,20,147,0.3);
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: linear-gradient(135deg, #fff0f5 0%, #fffaed 100%);
+            padding: 1.5rem;
+            border-radius: 20px;
+        }
+
+        .timeline-content h3 {
+            color: #ff1493;
+            margin-bottom: 0.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #fff0f5 0%, #fffaed 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(255,20,147,0.2);
+        }
+
+        .value-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            color: #ff1493;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .value-card p {
+            color: #666;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .team-section {
+            text-align: center;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: linear-gradient(135deg, #fff0f5 0%, #fffaed 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            transition: transform 0.3s;
+        }
+
+        .team-member:hover {
+            transform: scale(1.05);
+        }
+
+        .team-avatar {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-member h3 {
+            color: #ff1493;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-role {
+            color: #ff6b9d;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-member p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin: 4rem 0;
+            border-radius: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .mv-card {
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffd4a3 100%);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .mv-card h3 {
+            color: #ff1493;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .mv-card p {
+            color: #555;
+            text-align: center;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa07a 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 2rem;
+            margin: 0 1rem;
+            text-decoration: none;
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">👟 CutieSteps</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="produk.html">Produk</a></li>
+                <li><a href="katalog.html">Katalog</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+                <li><a href="register.html">Daftar</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero-about">
+        <h1>Tentang CutieSteps 🌈</h1>
+        <p>Perjalanan kami dalam membawa kebahagiaan melalui sepatu dan sandal lucu untuk setiap langkah Anda!</p>
+    </section>
+
+    <div class="about-container">
+        <div class="about-section">
+            <h2>Kisah Kami 📖</h2>
+            <p>
+                CutieSteps lahir dari mimpi sederhana untuk membuat setiap orang tersenyum setiap kali melihat alas kaki mereka. 
+                Didirikan pada tahun 2020 di tengah pandemi, kami percaya bahwa kebahagiaan bisa datang dari hal-hal kecil, 
+                bahkan dari sepasang sandal berbentuk kelinci atau sepatu berbentuk beruang yang lucu!
+            </p>
+            <p>
+                Kami memulai dari rumah kecil dengan koleksi hanya 10 produk. Kini, CutieSteps telah melayani lebih dari 
+                50.000 pelanggan bahagia di seluruh Indonesia dan terus berkembang dengan koleksi lebih dari 100 desain unik 
+                yang dibuat dengan cinta dan perhatian terhadap detail.
+            </p>
+            <p>
+                Setiap produk CutieSteps dirancang dengan filosofi sederhana: membuat hari Anda lebih ceria. Kami tidak hanya 
+                menjual sepatu dan sandal, tetapi menjual kebahagiaan, kenyamanan, dan senyuman. Karena kami percaya, 
+                langkah yang bahagia dimulai dari alas kaki yang tepat!
+            </p>
+        </div>
+
+        <div class="about-section">
+            <h2>Perjalanan Kami 🚀</h2>
+            <div class="story-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">2020</div>
+                    <div class="timeline-content">
+                        <h3>Awal Yang Humble</h3>
+                        <p>CutieSteps didirikan di Surabaya dengan 10 produk pertama dan mimpi besar untuk menyebarkan kebahagiaan.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2021</div>
+                    <div class="timeline-content">
+                        <h3>Ekspansi Produk</h3>
+                        <p>Meluncurkan 50+ desain baru dan membuka toko online pertama kami yang mendapat sambutan luar biasa!</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2022</div>
+                    <div class="timeline-content">
+                        <h3>Toko Fisik Pertama</h3>
+                        <p>Membuka flagship store di Surabaya dan mencapai 10.000 pelanggan setia dalam setahun.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content">
+                        <h3>Kolaborasi & Awards</h3>
+                        <p>Berkolaborasi dengan desainer lokal dan menerima penghargaan "Best Cute Footwear Brand".</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-year">2024</div>
+                    <div class="timeline-content">
+                        <h3>Ekspansi Nasional</h3>
+                        <p>Melayani 50.000+ pelanggan, membuka 5 cabang baru, dan meluncurkan koleksi edisi spesial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2 style="text-align: center; margin-bottom: 2rem;">CutieSteps Dalam Angka 📊</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">50K+</div>
+                    <div class="stat-label">Pelanggan Bahagia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Desain Unik</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Toko Fisik</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.9/5</div>
+                    <div class="stat-label">Rating Pelanggan</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Visi & Misi Kami 🎯</h2>
+            <div class="mission-vision">
+                <div class="mv-card">
+                    <h3>👁️ Visi</h3>
+                    <p>
+                        Menjadi brand alas kaki terkemuka di Indonesia yang dikenal dengan desain lucu, 
+                        kualitas premium, dan kemampuan membawa kebahagiaan ke setiap rumah di Indonesia.
+                    </p>
+                </div>
+                <div class="mv-card">
+                    <h3>🎯 Misi</h3>
+                    <p>
+                        Menciptakan produk alas kaki yang tidak hanya nyaman dan berkualitas, tetapi juga 
+                        mampu membuat setiap orang tersenyum. Kami berkomitmen untuk terus berinovasi 
+                        dan memberikan pelayanan terbaik kepada pelanggan.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Nilai-Nilai Kami 💎</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>Cinta & Kepedulian</h3>
+                    <p>Setiap produk dibuat dengan cinta dan kepedulian terhadap detail untuk kepuasan Anda.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">✨</div>
+                    <h3>Kualitas Premium</h3>
+                    <p>Kami tidak pernah berkompromi dengan kualitas. Hanya bahan terbaik untuk produk kami.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌟</div>
+                    <h3>Inovasi Berkelanjutan</h3>
+                    <p>Selalu menghadirkan desain baru yang fresh, unik, dan mengikuti tren terkini.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Kepercayaan Pelanggan</h3>
+                    <p>Kepuasan dan kepercayaan pelanggan adalah prioritas utama kami.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3>Ramah Lingkungan</h3>
+                    <p>Berkomitmen menggunakan bahan ramah lingkungan dan proses produksi berkelanjutan.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">😊</div>
+                    <h3>Kebahagiaan</h3>
+                    <p>Tujuan utama kami adalah membawa senyum dan kebahagiaan melalui setiap produk.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>Mengapa Memilih CutieSteps? 🤔</h2>
+            <p>
+                <strong>Desain Eksklusif:</strong> Setiap produk kami adalah hasil dari riset mendalam dan desain 
+                yang dipikiran dengan matang. Kami tidak hanya mengikuti tren, tetapi menciptakan tren baru dalam 
+                dunia alas kaki lucu.
+            </p>
+            <p>
+                <strong>Kenyamanan Maksimal:</strong> Lucu saja tidak cukup! Kami memastikan setiap produk nyaman 
+                dipakai untuk aktivitas sehari-hari. Bahan premium, sol empuk, dan desain ergonomis adalah standar kami.
+            </p>
+            <p>
+                <strong>Harga Terjangkau:</strong> Kami percaya produk berkualitas tidak harus mahal. CutieSteps 
+                menawarkan harga yang ramah di kantong tanpa mengorbankan kualitas.
+            </p>
+            <p>
+                <strong>Layanan Pelanggan Terbaik:</strong> Tim customer service kami siap membantu Anda 7 hari seminggu. 
+                Kepuasan Anda adalah kebahagiaan kami!
+            </p>
+            <p>
+                <strong>Komunitas Yang Hangat:</strong> Bergabung dengan CutieSteps berarti menjadi bagian dari 
+                keluarga besar pecinta alas kaki lucu di seluruh Indonesia. Ikuti event, giveaway, dan aktivitas 
+                seru lainnya!
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>CutieSteps - Langkah Lucu Setiap Hari! 👣</h3>
+            <div class="social-links">
+                <a href="#">📘</a>
+                <a href="#">📷</a>
+                <a href="#">🐦</a>
+                <a href="#">💬</a>
+            </div>
+            <p>&copy; 2024 CutieSteps. Semua hak dilindungi. Dibuat dengan ❤️ untuk pecinta sepatu dan sandal lucu!</p>
+        </div>
+    </footer>
+</body>
+</html>
